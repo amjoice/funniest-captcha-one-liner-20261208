@@ -1,32 +1,39 @@
-#!/usr/bin/env python3
-"""Funniest CAPTCHA One-Liner — the funniest thing a CAPTCHA gatekeeper
-could say to a human proving they are not a robot.
+"""Entry for the Funniest CAPTCHA One-Liner bounty.
 
-The program writes that one line to entry.txt inside the output
-directory ($MAKEFUN_OUTPUT_DIR, default /output). It uses only the
-Python standard library, touches no network, and is deterministic:
-every run produces byte-identical output.
+A tiny deterministic program: it drops one joke line into entry.txt
+inside the output directory, and nothing else.
 """
 
 import os
+import sys
+
 
 LINE = "I waved 40,000 robots through today. You are the first one I have had to think about."
 
 
+def check_line(text):
+    """Raise ValueError unless text is a single usable line."""
+    problems = []
+    if text.strip() == "":
+        problems.append("line must not be empty or whitespace-only")
+    if any(ch in text for ch in ("\n", "\r")):
+        problems.append("line must not contain a newline or carriage return")
+    if not 1 <= len(text) <= 200:
+        problems.append("line must be between 1 and 200 characters long")
+    if problems:
+        raise ValueError("; ".join(problems))
+
+
 def main():
-    if "\n" in LINE or "\r" in LINE:
-        raise SystemExit("entry must be a single line")
-    if not LINE.strip():
-        raise SystemExit("entry must not be only whitespace")
-    if not 1 <= len(LINE) <= 200:
-        raise SystemExit(f"entry must be 1-200 characters, got {len(LINE)}")
+    check_line(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8", newline="\n") as handle:
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(LINE + "\n")
-    os.chmod(out_path, 0o644)
+    os.chmod(target, 0o644)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
