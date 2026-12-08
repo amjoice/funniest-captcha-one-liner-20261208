@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Funniest CAPTCHA One-Liner — the single funniest line a CAPTCHA
-challenge could say to a human proving they are not a robot.
+"""Funniest CAPTCHA One-Liner — the funniest thing a CAPTCHA gatekeeper
+could say to a human proving they are not a robot.
 
 The program writes that one line to entry.txt inside the output
 directory ($MAKEFUN_OUTPUT_DIR, default /output). It uses only the
@@ -10,10 +10,7 @@ every run produces byte-identical output.
 
 import os
 
-LINE = (
-    "I waved 40,000 robots through today. "
-    "You are the first one I have had to think about."
-)
+LINE = "I waved 40,000 robots through today. You are the first one I have had to think about."
 
 
 def main():
